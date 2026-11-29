@@ -1,0 +1,282 @@
+# Day 06 – Objects in JavaScript (Part 2)
+
+## 1. Autoboxing
+
+Autoboxing is a JavaScript feature where primitive values are temporarily wrapped in corresponding objects when we access their properties or methods.
+
+JavaScript automatically provides access to methods on primitive values.
+
+### Example 1: String
+
+```javascript
+let name = "Namratha";
+
+console.log(name.toUpperCase());
+```
+
+Output:
+
+```text
+NAMRATHA
+```
+
+Here, JavaScript temporarily wraps the string primitive so that we can use the `toUpperCase()` method.
+
+### Example 2: Number
+
+```javascript
+let number = 25;
+
+console.log(number.toString());
+```
+
+Output:
+
+```text
+25
+```
+
+### Important Points
+
+1. Autoboxing allows primitive values to use methods.
+2. JavaScript temporarily wraps primitives when necessary.
+3. Common examples include strings, numbers and Booleans.
+4. The original primitive value remains a primitive.
+
+**Note:** `null` and `undefined` do not support autoboxing.
+
+## 2. Object References
+
+Objects in JavaScript are reference types.
+
+When we assign an object to another variable, JavaScript copies the reference, not the entire object.
+
+Both variables can refer to the same object in memory.
+
+### Example
+
+```javascript
+let person1 = {
+  name: "Namratha"
+};
+
+let person2 = person1;
+
+person2.name = "Rahul";
+
+console.log(person1.name);
+console.log(person2.name);
+```
+
+Output:
+
+```text
+Rahul
+Rahul
+```
+
+### Explanation
+
+1. `person1` stores a reference to an object.
+2. `person2 = person1` copies that reference.
+3. Both variables refer to the same object.
+4. Updating the object through `person2` also affects what we see through `person1`.
+
+### Comparing Objects
+
+Objects are compared by reference, not by their contents.
+
+Example:
+
+```javascript
+let obj1 = {
+  name: "Namratha"
+};
+
+let obj2 = {
+  name: "Namratha"
+};
+
+console.log(obj1 === obj2);
+```
+
+Output:
+
+```text
+false
+```
+
+**Reason:** Both objects have identical properties, but they are two different objects in memory.
+
+### Same Reference Comparison
+
+```javascript
+let obj1 = {
+  age: 20
+};
+
+let obj2 = obj1;
+
+console.log(obj1 === obj2);
+```
+
+Output:
+
+```text
+true
+```
+
+**Reason:** Both variables refer to the same object.
+
+### Copying an Object Using Spread Syntax
+
+The spread operator can create a shallow copy of an object.
+
+```javascript
+let original = {
+  name: "Namratha",
+  age: 20
+};
+
+let copy = { ...original };
+
+copy.name = "Rahul";
+
+console.log(original.name); // Namratha
+console.log(copy.name);     // Rahul
+```
+
+**Important:** Spread syntax creates a shallow copy. Nested objects are still shared by reference.
+
+## 3. Object Shortcuts
+
+JavaScript provides shorthand techniques to write object code more efficiently.
+
+### A. Property Shorthand
+
+When the variable name and object property name are the same, we can write the property only once.
+
+Normal method:
+
+```javascript
+let name = "Namratha";
+let age = 20;
+
+let student = {
+  name: name,
+  age: age
+};
+
+console.log(student);
+```
+
+Shortcut method:
+
+```javascript
+let name = "Namratha";
+let age = 20;
+
+let student = {
+  name,
+  age
+};
+
+console.log(student);
+```
+
+### B. Method Shorthand
+
+We can define methods inside objects without writing the `function` keyword.
+
+Normal method:
+
+```javascript
+let person = {
+  greet: function() {
+    console.log("Hello!");
+  }
+};
+
+person.greet();
+```
+
+Shortcut method:
+
+```javascript
+let person = {
+  greet() {
+    console.log("Hello!");
+  }
+};
+
+person.greet();
+```
+
+Output:
+
+```text
+Hello!
+```
+
+### C. Computed Property Names
+
+We can use variables as property names inside objects by using square brackets.
+
+Example:
+
+```javascript
+let propertyName = "age";
+
+let student = {
+  name: "Namratha",
+  [propertyName]: 20
+};
+
+console.log(student.age);
+```
+
+Output:
+
+```text
+20
+```
+
+## 4. Practice Exercises
+
+### Exercise 1: Autoboxing
+
+1. Create a string variable.
+2. Convert it into uppercase using `toUpperCase()`.
+3. Use `toString()` on a number.
+
+### Exercise 2: Object References
+
+1. Create an object containing name and age.
+2. Assign the object to another variable.
+3. Update a property using the second variable.
+4. Check the values using both variables.
+5. Create two separate objects with identical properties and compare them using `===`.
+
+### Exercise 3: Object Shortcuts
+
+1. Create variables for name, age and course.
+2. Create an object using property shorthand.
+3. Add a method using method shorthand.
+4. Create a property using computed property names.
+
+## Key Takeaways
+
+- Autoboxing allows primitive values to access methods.
+- Objects are reference types.
+- Assigning an object to another variable copies its reference.
+- Two separate objects are not equal even if their properties are identical.
+- Spread syntax creates a shallow copy.
+- Property shorthand reduces repeated code.
+- Method shorthand simplifies object methods.
+- Computed property names allow dynamic property names.
+
+---
+
+**Revision Status:** Completed
+
+**JavaScript Revision:** Objects – Part 1 & Part 2 Completed
