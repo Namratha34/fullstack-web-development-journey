@@ -1,0 +1,329 @@
+# Day 06 – Objects in JavaScript (Part 1)
+
+## 1. What is an Object?
+
+An object is a collection of related data stored in key-value pairs.
+
+Objects help organize multiple values under a single variable.
+
+### Example
+
+```javascript
+let product = {
+  name: "Laptop",
+  price: 50000,
+  brand: "HP"
+};
+
+console.log(product);
+```
+
+Output:
+
+```text
+{
+  name: "Laptop",
+  price: 50000,
+  brand: "HP"
+}
+```
+
+### Important Points
+
+1. Objects group multiple values together.
+2. Objects store data as key-value pairs.
+3. Objects are created using curly braces `{}`.
+4. Each property contains a key and a value.
+5. Objects help organize related information.
+
+## 2. Object Syntax
+
+### Basic Structure
+
+```javascript
+let objectName = {
+  property1: value1,
+  property2: value2,
+  property3: value3
+};
+```
+
+### Example
+
+```javascript
+let student = {
+  name: "Namratha",
+  age: 20,
+  course: "BCA"
+};
+```
+
+### Syntax Rules
+
+1. Objects are enclosed in `{}`.
+2. Property names and values are separated using a colon `:`.
+3. Different properties are separated using commas `,`.
+4. Property values can be strings, numbers, Booleans, arrays, functions and other objects.
+
+## 3. Accessing Objects
+
+There are two main ways to access object properties.
+
+### A. Dot Notation
+
+Use the dot `.` operator followed by the property name.
+
+```javascript
+let product = {
+  name: "Mobile",
+  price: 15000
+};
+
+console.log(product.name);
+console.log(product.price);
+```
+
+Output:
+
+```text
+Mobile
+15000
+```
+
+### B. Bracket Notation
+
+Use square brackets `[]` to access properties.
+
+It is useful when property names contain special characters or when using variables as property names.
+
+```javascript
+let product = {
+  name: "Laptop",
+  "nick-name": "My Laptop"
+};
+
+console.log(product["name"]);
+console.log(product["nick-name"]);
+```
+
+Output:
+
+```text
+Laptop
+My Laptop
+```
+
+### Using Variables with Bracket Notation
+
+```javascript
+let student = {
+  name: "Namratha",
+  age: 20
+};
+
+let key = "name";
+
+console.log(student[key]);
+```
+
+Output:
+
+```text
+Namratha
+```
+
+### typeof Operator
+
+The `typeof` operator is used to identify the type of a value.
+
+```javascript
+let student = {
+  name: "Namratha"
+};
+
+console.log(typeof student);
+```
+
+Output:
+
+```text
+object
+```
+
+**Note:** JavaScript also returns `"object"` for `null`, which is a historical language behavior.
+
+### Adding Properties
+
+New properties can be added to an object.
+
+```javascript
+let student = {
+  name: "Namratha"
+};
+
+student.age = 20;
+
+console.log(student);
+```
+
+### Removing Properties
+
+Use the `delete` operator to remove an object property.
+
+```javascript
+let student = {
+  name: "Namratha",
+  age: 20
+};
+
+delete student.age;
+
+console.log(student);
+```
+
+Output:
+
+```text
+{ name: "Namratha" }
+```
+
+## 4. Inside Objects
+
+Objects can contain different types of values.
+
+### A. Primitive Values
+
+Objects can contain primitive values such as:
+
+- Strings
+- Numbers
+- Booleans
+- Undefined
+- Null
+
+Example:
+
+```javascript
+let student = {
+  name: "Namratha",
+  age: 20,
+  isStudent: true
+};
+```
+
+### B. Nested Objects
+
+An object can contain another object as its property.
+
+Such objects are called nested objects.
+
+Example:
+
+```javascript
+let student = {
+  name: "Namratha",
+  address: {
+    city: "Ballari",
+    state: "Karnataka"
+  }
+};
+
+console.log(student.address.city);
+```
+
+Output:
+
+```text
+Ballari
+```
+
+### C. Functions Inside Objects
+
+Functions can also be stored as object properties.
+
+A function stored inside an object is called a method.
+
+Example:
+
+```javascript
+let student = {
+  name: "Namratha",
+
+  greet: function() {
+    console.log("Hello!");
+  }
+};
+
+student.greet();
+```
+
+Output:
+
+```text
+Hello!
+```
+
+### D. Null Value
+
+`null` represents the intentional absence of a value.
+
+It can be used when a property has no assigned meaningful value yet.
+
+Example:
+
+```javascript
+let student = {
+  name: "Namratha",
+  marks: null
+};
+
+console.log(student.marks);
+```
+
+Output:
+
+```text
+null
+```
+
+## 5. Project – Cricket Game
+
+Improve the Cricket Game project by maintaining the score using an object.
+
+Example:
+
+```javascript
+let score = {
+  win: 0,
+  lost: 0,
+  tie: 0
+};
+
+console.log(score);
+```
+
+The object stores the number of wins, losses and ties.
+
+You can update the score:
+
+```javascript
+score.win++;
+
+console.log(score.win); // 1
+```
+
+## Key Takeaways
+
+- Objects store related information in key-value pairs.
+- Objects are created using `{}`.
+- Dot notation and bracket notation access properties.
+- Properties can be added and deleted.
+- Objects can contain primitive values and nested objects.
+- Functions inside objects are called methods.
+- `null` represents an intentional absence of a value.
+
+---
+
+**Revision Status:** Completed
+
+**Next Topic:** Objects – Autoboxing, Object References and Object Shortcuts
