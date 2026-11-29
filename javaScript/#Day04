@@ -1,0 +1,381 @@
+# Day 04 – if-else & Boolean in JavaScript
+
+## 1. What are Booleans?
+
+Booleans are a basic data type in JavaScript.
+
+A Boolean has only two possible values:
+
+- `true`
+- `false`
+
+Example:
+
+```javascript
+let isLoggedIn = true;
+let isAvailable = false;
+
+console.log(isLoggedIn); // true
+console.log(isAvailable); // false
+```
+
+**Important:** `true` is a Boolean value, whereas `"true"` is a String.
+
+## 2. Comparison Operators
+
+Comparison operators are used to compare two values. They return a Boolean result (`true` or `false`).
+
+### A. Equality Operators
+
+| Operator | Meaning |
+|---|---|
+| `==` | Checks value equality (allows type conversion) |
+| `===` | Checks value and data type equality |
+
+Example:
+
+```javascript
+console.log(10 == "10");  // true
+console.log(10 === "10"); // false
+```
+
+### B. Inequality Operators
+
+| Operator | Meaning |
+|---|---|
+| `!=` | Checks value inequality |
+| `!==` | Checks value and data type inequality |
+
+Example:
+
+```javascript
+console.log(10 != "20");  // true
+console.log(10 !== "10"); // true
+```
+
+### C. Relational Operators
+
+| Operator | Meaning |
+|---|---|
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+Example:
+
+```javascript
+console.log(10 > 5);  // true
+console.log(10 < 5);  // false
+console.log(10 >= 10); // true
+console.log(5 <= 10); // true
+```
+
+**Operator precedence:** Arithmetic operators are evaluated before comparison operators.
+
+## 3. if-else Statements
+
+The `if-else` statement is used to execute different blocks of code based on conditions.
+
+### A. if Statement
+
+Executes a block of code when the condition is true.
+
+```javascript
+let age = 20;
+
+if (age >= 18) {
+  console.log("You are eligible to vote");
+}
+```
+
+### B. if-else Statement
+
+- `if` executes when the condition is true.
+- `else` executes when the condition is false.
+
+```javascript
+let age = 16;
+
+if (age >= 18) {
+  console.log("Eligible to vote");
+} else {
+  console.log("Not eligible to vote");
+}
+```
+
+### C. if-else Ladder
+
+Used when multiple conditions need to be checked.
+
+```javascript
+let marks = 85;
+
+if (marks >= 90) {
+  console.log("Grade A");
+} else if (marks >= 75) {
+  console.log("Grade B");
+} else if (marks >= 50) {
+  console.log("Grade C");
+} else {
+  console.log("Fail");
+}
+```
+
+**Important Points:**
+
+1. Only the first matching condition's block executes.
+2. Curly braces can be omitted for a single statement, but using them is recommended.
+3. Conditions can be stored in variables and used in `if` statements.
+
+## 4. Logical Operators
+
+Logical operators combine or reverse conditions.
+
+There are three main logical operators:
+
+### A. AND (&&)
+
+All conditions must be true to return true.
+
+```javascript
+let age = 20;
+let hasID = true;
+
+console.log(age >= 18 && hasID); // true
+```
+
+### B. OR (||)
+
+At least one condition must be true to return true.
+
+```javascript
+let isWeekend = false;
+let isHoliday = true;
+
+console.log(isWeekend || isHoliday); // true
+```
+
+### C. NOT (!)
+
+Reverses the Boolean value.
+
+```javascript
+let isRaining = false;
+
+console.log(!isRaining); // true
+```
+
+**Important:** Logical operators have lower precedence than arithmetic and comparison operators.
+
+## 5. Scope
+
+Scope determines where a variable can be accessed in a program.
+
+### A. Global Scope
+
+A variable declared outside functions and blocks can generally be accessed throughout its accessible scope.
+
+```javascript
+let name = "Namratha";
+
+function displayName() {
+  console.log(name);
+}
+
+displayName();
+```
+
+### B. Block Scope
+
+Variables declared using `let` and `const` inside `{}` are accessible only within that block.
+
+```javascript
+{
+  let age = 20;
+  const name = "Namratha";
+
+  console.log(age);
+}
+
+// console.log(age); // ReferenceError
+```
+
+### C. Function Scope
+
+Variables declared using `var` inside a function are accessible within that function.
+
+```javascript
+function example() {
+  var number = 10;
+  console.log(number);
+}
+
+example();
+```
+
+**Important Points:**
+
+1. `let` and `const` follow block scope.
+2. `var` follows function scope, not block scope.
+3. Variables can be declared with the same name in separate nested scopes under certain conditions.
+4. Declare variables in the narrowest scope possible.
+
+## 6. Truthy and Falsy Values
+
+JavaScript automatically converts values into Boolean values when used in conditional contexts.
+
+### A. Falsy Values
+
+The following values are falsy:
+
+- `false`
+- `0`
+- `-0`
+- `0n`
+- `""` (empty string)
+- `null`
+- `undefined`
+- `NaN`
+
+Example:
+
+```javascript
+if (0) {
+  console.log("True");
+} else {
+  console.log("False");
+}
+
+// Output: False
+```
+
+### B. Truthy Values
+
+All values that are not falsy are truthy.
+
+Examples:
+
+- `"Hello"`
+- `"0"`
+- `100`
+- `[]`
+- `{}`
+- `true`
+
+Example:
+
+```javascript
+if ("Hello") {
+  console.log("Welcome!");
+}
+
+// Output: Welcome!
+```
+
+**Important:** Empty arrays `[]` and empty objects `{}` are truthy in JavaScript.
+
+## 7. Alternatives to if-else
+
+JavaScript provides different ways to write conditional expressions.
+
+### A. Ternary Operator
+
+A shorter way to write an if-else condition.
+
+Syntax:
+
+```javascript
+condition ? trueValue : falseValue;
+```
+
+Example:
+
+```javascript
+let age = 20;
+
+let result = age >= 18 ? "Adult" : "Minor";
+
+console.log(result); // Adult
+```
+
+### B. Guard Operator (||)
+
+The OR operator can provide a fallback value when the first value is falsy.
+
+Example:
+
+```javascript
+let name = "";
+
+let displayName = name || "Guest";
+
+console.log(displayName); // Guest
+```
+
+### C. Default Operator (??)
+
+The nullish coalescing operator provides a fallback only when the value is `null` or `undefined`.
+
+Example:
+
+```javascript
+let userName = null;
+
+let displayName = userName ?? "Guest";
+
+console.log(displayName); // Guest
+```
+
+**Difference between || and ??**
+
+```javascript
+let a = 0;
+
+console.log(a || 10); // 10
+console.log(a ?? 10); // 0
+```
+
+- `||` considers all falsy values.
+- `??` considers only `null` and `undefined`.
+
+## 8. Practice Exercise
+
+### Metro Ticket Discount Calculator
+
+Create a JavaScript program that calculates metro ticket discounts based on age and gender.
+
+Rules:
+
+1. Females get a 50% discount.
+2. Children under 5 years travel free.
+3. Children up to 8 years get a 50% discount.
+4. People over 65 years get a 70% discount (pay only 30%).
+5. If multiple discounts apply, the maximum discount should be applied.
+
+**Example:**
+
+Original ticket price = ₹100
+
+| Passenger | Discount | Final Price |
+|---|---:|---:|
+| Female, 25 years | 50% | ₹50 |
+| Child, 3 years | 100% | ₹0 |
+| Child, 7 years | 50% | ₹50 |
+| Male, 70 years | 70% | ₹30 |
+
+## Key Takeaways
+
+- Boolean values are `true` and `false`.
+- Comparison operators compare values.
+- `if-else` executes code based on conditions.
+- Logical operators are `&&`, `||` and `!`.
+- Scope determines variable accessibility.
+- Truthy and falsy values are used in conditional statements.
+- Ternary, OR and nullish coalescing operators provide alternatives to if-else.
+
+---
+
+**Revision Status:** Completed
+
+**Next Topic:** Functions in JavaScript
