@@ -1,0 +1,121 @@
+# Day 02 – JavaScript with HTML & CSS
+
+## 1. Introduction
+
+JavaScript can be used with HTML and CSS to make web pages interactive and dynamic.
+
+- **HTML:** Provides the structure of a webpage.
+- **CSS:** Adds styling and design.
+- **JavaScript:** Adds functionality and interactivity.
+
+## 2. VS Code IDE
+
+Visual Studio Code (VS Code) is a code editor used for writing and managing programs.
+
+It supports HTML, CSS, JavaScript and many other programming languages.
+
+## 3. HTML Tags Introduction
+
+HTML tags are used to define the structure and elements of a webpage.
+
+Example:
+
+```html
+<h1>Welcome</h1>
+<p>This is a paragraph.</p>
+<button>Click Me</button>
+```
+
+## 4. CSS Introduction
+
+CSS (Cascading Style Sheets) is used to style HTML elements.
+
+Example:
+
+```css
+button {
+  background-color: blue;
+  color: white;
+}
+```
+
+## 5. Query Selector
+
+The `querySelector()` method selects the first HTML element that matches a specified CSS selector.
+
+Syntax:
+
+```javascript
+document.querySelector("selector");
+```
+
+Examples:
+
+```javascript
+document.querySelector("p");
+document.querySelector(".myClass");
+document.querySelector("#myId");
+```
+
+- `.` selects a class.
+- `#` selects an ID.
+- Tag name selects an HTML element.
+
+## 6. Script Tag
+
+The `<script>` tag is used to include JavaScript inside an HTML document.
+
+Example:
+
+```html
+<script>
+  alert("Welcome!");
+</script>
+```
+
+External JavaScript file:
+
+```html
+<script src="script.js"></script>
+```
+
+## 7. Comments in HTML
+
+Comments are used to add notes to HTML code.
+
+- Comments are not displayed on the webpage.
+- Helpful for code organization.
+- Can be single-line or multi-line.
+
+Syntax:
+
+```html
+<!-- This is an HTML comment -->
+```
+
+## 8. Practice Exercises
+
+1. Create a button with the text "Click".
+2. Create two buttons with class and ID attributes.
+3. Create a paragraph.
+4. Add different colors to two buttons.
+5. Add proper HTML document structure.
+6. Change the webpage title.
+7. Recreate the given design from the course.
+8. Add a script element to display a welcome alert.
+9. Add onclick alerts to Add to Bag and Wishlist buttons.
+
+## Key Takeaways
+
+- HTML creates webpage structure.
+- CSS styles webpage elements.
+- JavaScript makes webpages interactive.
+- `querySelector()` selects HTML elements.
+- The `<script>` tag connects JavaScript with HTML.
+- HTML comments help organize code.
+
+---
+
+**Revision Status:** Completed
+
+**Next Topic:** Variables in JavaScript
