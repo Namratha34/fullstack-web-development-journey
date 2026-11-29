@@ -1,0 +1,249 @@
+# Day 03 – Variables in JavaScript
+
+## 1. What are Variables?
+
+Variables are like containers used for storing data values.
+
+They allow us to store, access and update information in a program.
+
+Example:
+
+```javascript
+let name = "Namratha";
+let age = 20;
+```
+
+Here:
+- `name` is a variable storing a string.
+- `age` is a variable storing a number.
+- `let` is used to declare a variable.
+
+## 2. Syntax Rules
+
+Rules for naming JavaScript variables:
+
+1. Cannot use JavaScript keywords or reserved words as variable names.
+2. Variable names cannot start with a number.
+3. Special characters are not allowed except `$` and `_`.
+4. The assignment operator `=` is used to assign values.
+5. Semicolon `;` indicates the end of an instruction (optional in many JavaScript cases, but commonly used).
+
+Examples:
+
+```javascript
+let firstName = "Namratha"; // Valid
+let _age = 20;              // Valid
+let $price = 500;           // Valid
+
+// Invalid examples:
+// let 1name = "Sam";
+// let my-name = "John";
+// let let = 10;
+```
+
+## 3. Updating Values
+
+We can update a variable's value without using `let` again.
+
+Example:
+
+```javascript
+let count = 10;
+
+count = 20;
+
+console.log(count); // 20
+```
+
+### Assignment Operators
+
+The assignment operator `=` assigns a value to a variable.
+
+Short-hand assignment operators:
+
+| Operator | Example | Meaning |
+|---|---|---|
+| `+=` | `a += 2` | `a = a + 2` |
+| `-=` | `a -= 2` | `a = a - 2` |
+| `*=` | `a *= 2` | `a = a * 2` |
+| `/=` | `a /= 2` | `a = a / 2` |
+| `++` | `a++` | Increments by 1 |
+
+Example:
+
+```javascript
+let number = 10;
+
+number += 5;
+
+console.log(number); // 15
+```
+
+## 4. Myntra Bag Exercise
+
+This exercise demonstrates how variables can be used to calculate the total cost of shopping items.
+
+Example:
+
+```javascript
+let bagPrice = 500;
+let jeansPrice = 1000;
+
+let totalPrice = bagPrice + jeansPrice;
+
+console.log(totalPrice); // 1500
+```
+
+## 5. Naming Conventions
+
+Naming conventions help make variable names readable and understandable.
+
+### A. camelCase
+
+- Starts with a lowercase letter.
+- Each subsequent word starts with an uppercase letter.
+- Commonly used in JavaScript.
+
+Example:
+
+```javascript
+let myVariableName = "Hello";
+```
+
+### B. snake_case
+
+- Uses lowercase letters.
+- Words are separated by underscores.
+
+Example:
+
+```javascript
+let my_variable_name = "Hello";
+```
+
+### C. kebab-case
+
+- Uses lowercase letters.
+- Words are separated by hyphens.
+- Commonly used in HTML classes and CSS selectors.
+- Cannot be used directly as a normal JavaScript variable name.
+
+Example:
+
+```css
+.my-variable-name {
+  color: red;
+}
+```
+
+### D. Keep Good and Short Names
+
+- Choose meaningful and descriptive names.
+- Avoid unnecessarily long variable names.
+
+Examples:
+
+```javascript
+let age = 20;
+let firstName = "Namratha";
+let isMarried = false;
+```
+
+## 6. Ways to Create Variables
+
+JavaScript provides three keywords to declare variables.
+
+### A. var
+
+- Older way of declaring variables.
+- Function-scoped.
+- Can be redeclared and updated.
+
+```javascript
+var name = "Namratha";
+var name = "Sam";
+
+console.log(name); // Sam
+```
+
+### B. let
+
+- Block-scoped.
+- Can be updated.
+- Cannot be redeclared in the same scope.
+
+```javascript
+let age = 20;
+age = 21;
+
+console.log(age); // 21
+```
+
+### C. const
+
+- Block-scoped.
+- Cannot be reassigned.
+- Must be initialized when declared.
+
+```javascript
+const pi = 3.14;
+
+console.log(pi);
+```
+
+### Difference Between var, let and const
+
+| Feature | var | let | const |
+|---|---|---|---|
+| Scope | Function | Block | Block |
+| Redeclaration | Yes | No (same scope) | No (same scope) |
+| Reassignment | Yes | Yes | No |
+| Initialization required | No | No | Yes |
+
+**Note:** Prefer `const` by default. Use `let` when the value needs to change. Avoid using `var` in modern JavaScript.
+
+## 7. Practice Exercises
+
+1. Save your name in a variable inside a script tag.
+2. Display your name from the variable on the webpage.
+3. Calculate the cost of a Myntra shopping bag and store it in a variable.
+4. Display the calculated cost using `console.log()`.
+5. Store the GST percentage using a constant.
+6. Use the `eval()` method to convert a string calculation into a result.
+
+**Important:** `eval()` executes JavaScript code contained in a string. Avoid using it with untrusted input because it can create security risks.
+
+Example:
+
+```javascript
+let result = eval("10 + 20");
+
+console.log(result); // 30
+```
+
+## 8. Mini Project – Calculator
+
+Create a simple calculator using JavaScript.
+
+Requirements:
+- Store two numbers in variables.
+- Perform addition.
+- Perform subtraction.
+- Perform multiplication.
+- Perform division.
+- Display the results using `console.log()`.
+
+## Key Takeaways
+
+- Variables store data values.
+- `let`, `const` and `var` declare variables.
+- Variables can be updated using assignment operators.
+- camelCase is commonly used for JavaScript variables.
+- Meaningful variable names improve code readability.
+- `const` is preferred when reassignment is not required.
+
+---
+
+**Revision Status:** Completed
+
+**Next Topic:** if-else & Boolean
