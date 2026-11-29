@@ -1,0 +1,298 @@
+# Day 04 – Functions in JavaScript
+
+## 1. What are Functions?
+
+Functions are reusable blocks of code designed to perform specific tasks.
+
+### Important Points
+
+1. Functions help avoid repeating the same code.
+2. They improve code reusability.
+3. They make programs easier to organize and maintain.
+4. They follow the DRY Principle.
+
+**DRY Principle:** Don't Repeat Yourself.
+
+Example:
+
+```javascript
+function greet() {
+  console.log("Hello, Namratha!");
+}
+
+greet();
+greet();
+```
+
+Output:
+```text
+Hello, Namratha!
+Hello, Namratha!
+```
+
+## 2. Function Syntax
+
+The `function` keyword is used to declare a function.
+
+### Syntax
+
+```javascript
+function functionName() {
+  // Code to execute
+}
+
+functionName(); // Function call
+```
+
+### Example
+
+```javascript
+function welcome() {
+  console.log("Welcome to JavaScript!");
+}
+
+welcome();
+```
+
+Output:
+```text
+Welcome to JavaScript!
+```
+
+### Important Points
+
+1. Use the `function` keyword to declare a function.
+2. Function names follow variable naming rules.
+3. Parentheses `()` are used to contain parameters.
+4. Curly braces `{}` contain the function body.
+5. Invoke a function using its name followed by `()`.
+
+## 3. Return Statement
+
+The `return` statement sends a value back from a function.
+
+### Example
+
+```javascript
+function add() {
+  return 10 + 20;
+}
+
+let result = add();
+
+console.log(result);
+```
+
+Output:
+```text
+30
+```
+
+### Important Points
+
+1. `return` sends a value back to the function caller.
+2. It can return values, variables or calculations.
+3. The return statement immediately ends the function.
+4. Code written after a return statement in the same execution path will not execute.
+5. Prefer returning values instead of unnecessarily using global variables.
+
+Example:
+
+```javascript
+function calculatePrice() {
+  let price = 500;
+  return price;
+}
+
+let total = calculatePrice();
+
+console.log(total); // 500
+```
+
+## 4. Function Parameters
+
+Parameters are input values received by a function.
+
+They allow functions to work with different values.
+
+### Example
+
+```javascript
+function greet(name) {
+  console.log("Hello " + name);
+}
+
+greet("Namratha");
+greet("Rahul");
+```
+
+Output:
+```text
+Hello Namratha
+Hello Rahul
+```
+
+### Parameter vs Argument
+
+- **Parameter:** Variable written inside the function definition.
+- **Argument:** Actual value passed when calling the function.
+
+Example:
+
+```javascript
+function add(a, b) {
+  return a + b;
+}
+
+add(10, 20);
+```
+
+Here:
+- `a` and `b` are parameters.
+- `10` and `20` are arguments.
+
+### Multiple Parameters
+
+A function can accept multiple parameters.
+
+```javascript
+function multiply(a, b) {
+  return a * b;
+}
+
+console.log(multiply(5, 4));
+```
+
+Output:
+```text
+20
+```
+
+### Default Parameters
+
+Default values are used when an argument is not provided or is `undefined`.
+
+```javascript
+function greet(name = "Guest") {
+  console.log("Hello " + name);
+}
+
+greet();
+greet("Namratha");
+```
+
+Output:
+```text
+Hello Guest
+Hello Namratha
+```
+
+## 5. Functions We Already Use
+
+JavaScript provides built-in functions and methods.
+
+Examples:
+
+### alert()
+
+Displays a message in an alert box.
+
+```javascript
+alert("Welcome!");
+```
+
+### Math.round()
+
+Rounds a number to the nearest integer.
+
+```javascript
+console.log(Math.round(4.6));
+```
+
+Output:
+```text
+5
+```
+
+### console.log()
+
+Displays information in the browser console.
+
+```javascript
+console.log("Hello JavaScript");
+```
+
+Output:
+```text
+Hello JavaScript
+```
+
+## 6. Practice Exercises
+
+### Exercise 1: Odd or Even
+
+Create a function to check whether a number is odd or even.
+
+Expected examples:
+
+```javascript
+checkOddEven(10); // Even
+checkOddEven(7);  // Odd
+```
+
+### Exercise 2: Find the Larger Number
+
+Create a function that returns the larger of two numbers.
+
+Expected examples:
+
+```javascript
+findLarger(10, 20); // 20
+findLarger(50, 30); // 50
+```
+
+### Exercise 3: Celsius to Fahrenheit
+
+Create a function to convert Celsius into Fahrenheit.
+
+Formula:
+
+\[
+F = \frac{9}{5} \times C + 32
+\]
+
+Example:
+
+```javascript
+celsiusToFahrenheit(0); // 32
+celsiusToFahrenheit(100); // 212
+```
+
+## 7. Project – Cricket Game
+
+Improve the Cricket Game project by using functions.
+
+Tasks:
+
+1. Create a method to generate a random number.
+2. Create a method to generate the computer's choice.
+3. Create a method to compare the user's choice with the computer's choice.
+4. Return the result instead of using a global variable.
+5. Display the result using an alert.
+
+## Key Takeaways
+
+- Functions are reusable blocks of code.
+- The `function` keyword declares a function.
+- Function calls execute the function.
+- Parameters receive input values.
+- Arguments are actual values passed to functions.
+- `return` sends a value back and ends function execution.
+- Default parameters provide fallback values.
+- Functions help follow the DRY principle.
+
+---
+
+**Revision Status:** Completed
+
+**Next Topic:** Objects in JavaScript
